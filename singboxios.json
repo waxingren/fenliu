@@ -42,7 +42,8 @@
       "mtu": 9000,
       "auto_route": true,
       "strict_route": true,
-      "endpoint_independent_nat": false
+      "endpoint_independent_nat": false,
+      "stack": "mixed"
     }
   ],
   "outbounds": [
@@ -107,7 +108,8 @@
       {
         "action": "route",
         "rule_set": [
-          "direct"
+          "mydirect-ip",
+          "mydirect-site"
         ],
         "outbound": "🎯 全球直连"
       },
@@ -160,13 +162,6 @@
       {
         "action": "route",
         "rule_set": [
-          "tld-cn"
-        ],
-        "outbound": "🎯 全球直连"
-      },
-      {
-        "action": "route",
-        "rule_set": [
           "cn-geosite",
           "cn-geoip"
         ],
@@ -182,9 +177,16 @@
     ],
     "rule_set": [
       {
-        "tag": "direct",
+        "tag": "mydirect-site",
         "type": "remote",
-        "url": "https://testingcf.jsdelivr.net/gh/waxingren/fenliu@refs/heads/main/tailscale.json",
+        "url": "https://testingcf.jsdelivr.net/gh/waxingren/fenliu@refs/heads/main/mydirect-site.json",
+        "format": "binary",
+        "http_client": "🎯 全球直连"
+      },
+      {
+        "tag": "mydirect-ip",
+        "type": "remote",
+        "url": "https://testingcf.jsdelivr.net/gh/waxingren/fenliu@refs/heads/main/mydirect-ip.json",
         "format": "source",
         "http_client": "🎯 全球直连"
       },
@@ -192,13 +194,6 @@
         "tag": "gfw-geosite",
         "type": "remote",
         "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/gfw.srs",
-        "format": "binary",
-        "http_client": "🎯 全球直连"
-      },
-      {
-        "tag": "tld-cn",
-        "type": "remote",
-        "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/tld-cn.srs",
         "format": "binary",
         "http_client": "🎯 全球直连"
       },
@@ -351,6 +346,15 @@
         "action": "route",
         "clash_mode": "global",
         "server": "Remote-DNS"
+      },
+      {
+        "action": "route",
+        "rule_set": [
+          "apple-geosite",
+          "microsoft-geosite",
+          "private-geosite"
+        ],
+        "server": "Local-DNS"
       },
       {
         "action": "route",
